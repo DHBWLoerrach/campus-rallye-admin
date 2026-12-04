@@ -20,6 +20,7 @@ const supabaseSignedPattern = {
 const nextConfig = {
   output: 'standalone',
   experimental: {
+    agentUpgrade: 'latest',
     serverActions: {
       bodySizeLimit: '10mb',
     },
