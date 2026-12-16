@@ -11,6 +11,8 @@ describe('UploadPhotoTile', () => {
       />
     );
 
+    expect(screen.getByText('Team Alpha')).toBeInTheDocument();
+
     fireEvent.click(
       screen.getByRole('button', {
         name: 'Upload-Foto von Team Alpha vergrößern',

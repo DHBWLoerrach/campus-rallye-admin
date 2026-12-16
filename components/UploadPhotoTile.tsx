@@ -26,10 +26,10 @@ export default function UploadPhotoTile({
         render={
           <button
             type="button"
-            className="group w-full overflow-hidden rounded-xl border border-border/60 bg-muted/30 text-left transition hover:border-border/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group flex h-full w-full flex-col overflow-hidden rounded-xl border border-border/60 bg-muted/30 text-left transition hover:border-border/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label={`Upload-Foto von ${teamName} vergrößern`}
           >
-            <div className="relative aspect-3/2 bg-muted/40">
+            <div className="relative aspect-3/2 w-full shrink-0 bg-muted/40">
               <Image
                 src={signedUrl}
                 alt={`Upload von ${teamName}`}
@@ -38,15 +38,25 @@ export default function UploadPhotoTile({
                 className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
               />
             </div>
-            <div className="border-t border-border/60 px-3 py-2 text-sm font-medium text-foreground">
-              {teamName}
+            <div className="w-full border-t border-border/60 px-3.5 py-2.5">
+              <span
+                title={teamName}
+                className="line-clamp-2 text-lg font-semibold leading-snug text-foreground wrap-break-word sm:text-xl xl:text-2xl"
+              >
+                {teamName}
+              </span>
             </div>
           </button>
         }
       />
       <DialogContent className="max-w-[90vw] sm:max-w-3xl">
-        <DialogHeader>
-          <DialogTitle>{dialogTitle}</DialogTitle>
+        <DialogHeader className="min-w-0">
+          <DialogTitle
+            title={dialogTitle}
+            className="line-clamp-2 px-6 text-xl leading-snug wrap-break-word sm:pl-0 sm:pr-6 sm:text-2xl"
+          >
+            {dialogTitle}
+          </DialogTitle>
           <DialogDescription className="sr-only">
             Großansicht des Upload-Fotos.
           </DialogDescription>
