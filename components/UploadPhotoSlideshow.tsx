@@ -97,7 +97,7 @@ export default function UploadPhotoSlideshow({
         }
       />
       <DialogContent className="flex h-dvh w-screen max-w-none flex-col gap-0 overflow-hidden border-0 p-0 shadow-none sm:rounded-none">
-        <DialogHeader className="border-b border-border/60 bg-card/95 pl-4 pr-12 py-3">
+        <DialogHeader className="shrink-0 border-b border-border/60 bg-card/95 pl-4 pr-12 py-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="space-y-1 text-left">
               <DialogTitle className="text-base font-semibold">
@@ -131,7 +131,7 @@ export default function UploadPhotoSlideshow({
             </div>
           </div>
         </DialogHeader>
-        <div className="relative flex-1 bg-black/90">
+        <div className="relative min-h-0 flex-1 bg-black/90">
           <Image
             src={currentPhoto.signedUrl}
             alt={`Slideshow-Foto von ${currentPhoto.teamName}`}
@@ -139,9 +139,6 @@ export default function UploadPhotoSlideshow({
             sizes="100vw"
             className="object-contain"
           />
-          <div className="absolute bottom-4 left-4 rounded-full bg-background/80 px-3 py-1 text-sm font-medium text-foreground shadow-sm backdrop-blur">
-            {currentPhoto.teamName}
-          </div>
           <Button
             type="button"
             variant="outline"
@@ -164,6 +161,14 @@ export default function UploadPhotoSlideshow({
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </Button>
+        </div>
+        <div className="shrink-0 border-t border-border/60 bg-card/95 px-6 py-4 text-center">
+          <p
+            title={currentPhoto.teamName}
+            className="line-clamp-2 text-2xl font-bold leading-tight tracking-tight text-foreground wrap-break-word sm:text-4xl lg:text-5xl"
+          >
+            {currentPhoto.teamName}
+          </p>
         </div>
       </DialogContent>
     </Dialog>

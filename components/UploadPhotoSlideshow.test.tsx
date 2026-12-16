@@ -27,11 +27,13 @@ describe('UploadPhotoSlideshow', () => {
     expect(
       screen.getByRole('img', { name: 'Slideshow-Foto von Team A' })
     ).toBeInTheDocument();
+    expect(screen.getByText('Team A')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Nächstes Foto' }));
     expect(
       screen.getByRole('img', { name: 'Slideshow-Foto von Team B' })
     ).toBeInTheDocument();
+    expect(screen.getByText('Team B')).toBeInTheDocument();
 
     act(() => {
       vi.advanceTimersByTime(SLIDESHOW_INTERVAL_MS);
@@ -40,5 +42,6 @@ describe('UploadPhotoSlideshow', () => {
     expect(
       screen.getByRole('img', { name: 'Slideshow-Foto von Team A' })
     ).toBeInTheDocument();
+    expect(screen.getByText('Team A')).toBeInTheDocument();
   });
 });
