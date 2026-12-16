@@ -6,7 +6,7 @@ const { mockUsePathname } = vi.hoisted(() => ({ mockUsePathname: vi.fn() }));
 vi.mock('next/navigation', () => ({ usePathname: mockUsePathname }));
 
 describe('RallyeTabsNav', () => {
-  it('renders all four tabs with correct hrefs', () => {
+  it('renders all five tabs with correct hrefs', () => {
     mockUsePathname.mockReturnValue('/rallyes/5');
     render(<RallyeTabsNav rallyeId={5} />);
     expect(screen.getByRole('link', { name: 'Fragen' })).toHaveAttribute(
@@ -16,6 +16,10 @@ describe('RallyeTabsNav', () => {
     expect(screen.getByRole('link', { name: 'Einstellungen' })).toHaveAttribute(
       'href',
       '/rallyes/5/settings'
+    );
+    expect(screen.getByRole('link', { name: 'Teams' })).toHaveAttribute(
+      'href',
+      '/rallyes/5/teams'
     );
     expect(screen.getByRole('link', { name: 'Ergebnisse' })).toHaveAttribute(
       'href',
@@ -28,9 +32,9 @@ describe('RallyeTabsNav', () => {
   });
 
   it('marks the active tab via aria-current', () => {
-    mockUsePathname.mockReturnValue('/rallyes/5/results');
+    mockUsePathname.mockReturnValue('/rallyes/5/teams');
     render(<RallyeTabsNav rallyeId={5} />);
-    expect(screen.getByRole('link', { name: 'Ergebnisse' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Teams' })).toHaveAttribute(
       'aria-current',
       'page'
     );

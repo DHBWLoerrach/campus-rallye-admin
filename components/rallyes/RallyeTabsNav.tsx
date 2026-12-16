@@ -14,6 +14,7 @@ export default function RallyeTabsNav({ rallyeId }: RallyeTabsNavProps) {
   const tabs = [
     { href: base, label: 'Fragen', exact: true },
     { href: `${base}/settings`, label: 'Einstellungen', exact: false },
+    { href: `${base}/teams`, label: 'Teams', exact: false },
     { href: `${base}/results`, label: 'Ergebnisse', exact: false },
     { href: `${base}/uploads`, label: 'Fotos', exact: false },
   ];
