@@ -8,10 +8,14 @@ WORKDIR /app
 
 # Install dependencies based on the preferred package manager
 COPY package.json package-lock.json ./
+# npm ci ignores better-sqlite3's "gypfile": false and runs node-gyp anyway,
+# which needs Python and make. The package ships prebuilt binaries, so skip
+# install scripts and fail the build early if the binding cannot be loaded.
 RUN \
-  if [ -f package-lock.json ]; then npm ci; \
+  if [ -f package-lock.json ]; then npm ci --ignore-scripts; \
   else echo "Lockfile not found." && exit 1; \
-  fi
+  fi \
+  && node -e "new (require('better-sqlite3'))(':memory:').close()"
 
 # Rebuild the source code only when needed
 FROM base AS builder
