@@ -19,6 +19,7 @@ For each build:
 
 - Actions ➔ "Build and push Docker image" ➔ Run workflow ➔ branch `main`. The workflow only runs when started manually. Every run overwrites `latest`, even when started from another branch.
 - The image is tagged with `latest` and the full commit SHA.
+- Occasionally remove obsolete [package versions](https://github.com/orgs/DHBWLoerrach/packages/container/package/campus-rallye-admin). Do not delete untagged versions on their own: they can belong to a tagged image.
 
 ## Build and push image locally (fallback)
 
@@ -27,7 +28,6 @@ For each build:
 - `docker login ghcr.io` with PAT `push` as password
 - `docker push ghcr.io/dhbwloerrach/campus-rallye-admin:latest`
 - Verify that the new package landed in https://github.com/orgs/DHBWLoerrach/packages/container/package/campus-rallye-admin
-- (Occasionally remove obsolete versions.)
 
 ## Deploy on server
 
@@ -39,9 +39,12 @@ For each build:
 
 ## Roll back
 
-Images built by the workflow can be restored by their commit SHA. On the server:
+Images built by the workflow can be restored by their commit SHA. This only rolls back the app. Database migrations are not reverted, so check that the older version still works with the current schema.
+
+On the server:
 
 - `docker pull ghcr.io/dhbwloerrach/campus-rallye-admin:<FULL_COMMIT_SHA>`
 - `docker tag ghcr.io/dhbwloerrach/campus-rallye-admin:<FULL_COMMIT_SHA> ghcr.io/dhbwloerrach/campus-rallye-admin:latest`
 - `cd /etc/docker-compose/campusrallye`
 - `docker compose down && docker compose up -d`
+- Check the version in the app's footer: it must match the commit you rolled back to. If it still shows the newer version, check whether the compose file sets `pull_policy: always`, which pulls `latest` from the registry again.
