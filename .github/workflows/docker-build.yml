@@ -9,6 +9,8 @@ permissions:
 
 jobs:
   build:
+    # Other branches must not overwrite the deployed `latest` image
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:

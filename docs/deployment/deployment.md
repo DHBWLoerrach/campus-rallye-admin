@@ -17,7 +17,7 @@ One-time setup:
 
 For each build:
 
-- Actions ➔ "Build and push Docker image" ➔ Run workflow ➔ branch `main`. The workflow only runs when started manually. Every run overwrites `latest`, even when started from another branch.
+- Actions ➔ "Build and push Docker image" ➔ Run workflow ➔ branch `main`. The workflow only runs when started manually. On any other branch or tag the build is skipped, so only `main` can overwrite `latest`.
 - The image is tagged with `latest` and the full commit SHA.
 - Occasionally remove obsolete [package versions](https://github.com/orgs/DHBWLoerrach/packages/container/package/campus-rallye-admin). Do not delete untagged versions on their own: they can belong to a tagged image.
 
