@@ -31,6 +31,13 @@ COPY . .
 # Uncomment the following line in case you want to disable telemetry during the build.
 ENV NEXT_TELEMETRY_DISABLED=1
 
+# Shown in the footer. Declared right before the build because the values
+# change with every commit and would invalidate the cache of later layers.
+ARG NEXT_PUBLIC_COMMIT_SHA
+ARG NEXT_PUBLIC_BUILD_DATE
+ENV NEXT_PUBLIC_COMMIT_SHA=$NEXT_PUBLIC_COMMIT_SHA
+ENV NEXT_PUBLIC_BUILD_DATE=$NEXT_PUBLIC_BUILD_DATE
+
 RUN \
   if [ -f package-lock.json ]; then npm run build; \
   else echo "Lockfile not found." && exit 1; \
